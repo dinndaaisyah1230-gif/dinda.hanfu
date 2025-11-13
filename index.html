@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinda Hanfu Store</title>
+    
+    <style>
+        /* CSS Dasar untuk Tampilan Aplikasi Belanja */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #A52A2A; /* Warna Hanfu */
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Tampilan Produk */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 1.1em;
+            margin: 5px 0;
+            color: #8B0000;
+        }
+
+        .product-card p.price {
+            font-weight: bold;
+            color: #A52A2A;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #A52A2A;
+        }
+
+        /* Keranjang Checkout (Hanya Display - Membutuhkan JS untuk Fungsionalitas) */
+        .cart-section, .checkout-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+            display: none; /* Sembunyikan secara default, akan ditampilkan dengan JS */
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Formulir Checkout */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Penting untuk padding agar tidak melebihi lebar */
+        }
+
+        .submit-order {
+            background-color: #008000; /* Hijau untuk tombol kirim pesanan */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+        }
+        
+        .submit-order:hover {
+            background-color: #006400;
+        }
+
+        /* Navigasi Bawah (Bottom Navigation Bar) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #A52A2A;
+            cursor: pointer;
+            font-size: 0.8em;
+            padding: 5px;
+        }
+
+        .nav-item i {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        /* Simulasikan Ikon Font Awesome - Perlu dihubungkan jika online */
+        .icon {
+            font-style: normal;
+        }
+        
+        .cart-count {
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7em;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌹 Dinda Hanfu Store 🌹</h1>
+        <p>Koleksi Hanfu Beizi, Shenyi, AoQun, dan Buyao Terbaik</p>
+    </header>
+
+    <div class="container" id="home-view">
+        
+        <h2>Koleksi Hanfu & Buyao Terbaru</h2>
+        
+        <div class="product-grid">
+            
+            <div class="product-card" data-product="Beizi" data-price="450000">
+                <img src="https://via.placeholder.com/150/8B0000/FFFFFF?text=Hanfu+Beizi" alt="Hanfu Beizi">
+                <h3>Hanfu Beizi</h3>
+                <p>Hanfu bergaya luaran yang elegan.</p>
+                <p class="price">Rp 450.000</p>
+                <button class="add-to-cart" onclick="addToCart('Hanfu Beizi', 450000)">+ Keranjang</button>
+            </div>
+            
+            <div class="product-card" data-product="Shenyi" data-price="600000">
+                <img src="https://via.placeholder.com/150/A52A2A/FFFFFF?text=Hanfu+Shenyi" alt="Hanfu Shenyi">
+                <h3>Hanfu Shenyi</h3>
+                <p>Gaya gaun panjang klasik dan anggun.</p>
+                <p class="price">Rp 600.000</p>
+                <button class="add-to-cart" onclick="addToCart('Hanfu Shenyi', 600000)">+ Keranjang</button>
+            </div>
+            
+            <div class="product-card" data-product="AoQun" data-price="550000">
+                <img src="https://via.placeholder.com/150/FFD700/8B0000?text=Hanfu+AoQun" alt="Hanfu AoQun">
+                <h3>Hanfu AoQun</h3>
+                <p>Rok dengan atasan yang indah dan berwarna.</p>
+                <p class="price">Rp 550.000</p>
+                <button class="add-to-cart" onclick="addToCart('Hanfu AoQun', 550000)">+ Keranjang</button>
+            </div>
+            
+            <div class="product-card" data-product="Buyao" data-price="120000">
+                <img src="https://via.placeholder.com/150/DAA520/FFFFFF?text=Buyao" alt="Buyao">
+                <h3>Buyao (Aksesoris Kepala)</h3>
+                <p>Hiasan kepala yang bergerak gemulai.</p>
+                <p class="price">Rp 120.000</p>
+                <button class="add-to-cart" onclick="addToCart('Buyao', 120000)">+ Keranjang</button>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <div class="container cart-section" id="cart-view">
+        <h2>🛍️ Keranjang Belanja Anda</h2>
+        <div id="cart-items-list">
+            <p id="empty-cart-message">Keranjang Anda masih kosong.</p>
+        </div>
+        
+        <hr>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 1.2em; font-weight: bold;">
+            <span>Total:</span>
+            <span id="cart-total-price">Rp 0</span>
+        </div>
+        
+        <button id="checkout-button" class="add-to-cart" style="margin-top: 20px; background-color: #007bff;" onclick="showCheckout()">Lanjut ke Checkout</button>
+    </div>
+
+    <div class="container checkout-section" id="checkout-view">
+        <h2>📝 Data Penerima & Pengiriman</h2>
+        <form id="checkout-form">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" name="nama" required>
+            </div>
+            <div class="form-group">
+                <label for="telepon">Nomor Telepon (WA):</label>
+                <input type="tel" id="telepon" name="telepon" required>
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat Lengkap (Jalan, No Rumah, Kelurahan, Kecamatan):</label>
+                <textarea id="alamat" name="alamat" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="kota">Kota/Kabupaten:</label>
+                <input type="text" id="kota" name="kota" required>
+            </div>
+            <div class="form-group">
+                <label for="kurir">Pilih Kurir Pengiriman:</label>
+                <select id="kurir" name="kurir" required>
+                    <option value="">-- Pilih Kurir --</option>
+                    <option value="JNE">JNE Reguler</option>
+                    <option value="JNT">J&T Express</option>
+                    <option value="POS">POS Indonesia</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="submit-order">Kirim Pesanan (Simulasi)</button>
+        </form>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="showView('home-view')">
+            <span class="icon">🏠</span>
+            Beranda
+        </div>
+        <div class="nav-item" onclick="showView('cart-view')">
+            <span class="icon">🛒</span>
+            Keranjang (<span class="cart-count" id="item-count">0</span>)
+        </div>
+    </div>
+    
+    <script>
+        // --- DATA DAN FUNGSI KART (Sederhana) ---
+        let cart = [];
+        const homeView = document.getElementById('home-view');
+        const cartView = document.getElementById('cart-view');
+        const checkoutView = document.getElementById('checkout-view');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const itemCountDisplay = document.getElementById('item-count');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+
+        function showView(viewId) {
+            homeView.style.display = 'none';
+            cartView.style.display = 'none';
+            checkoutView.style.display = 'none';
+
+            if (viewId === 'home-view') {
+                homeView.style.display = 'block';
+            } else if (viewId === 'cart-view') {
+                cartView.style.display = 'block';
+                updateCartDisplay();
+            } else if (viewId === 'checkout-view') {
+                checkoutView.style.display = 'block';
+            }
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            alert(`${name} ditambahkan ke keranjang!`);
+            updateCartDisplay();
+            showView('cart-view'); // Langsung pindah ke keranjang setelah menambah
+        }
+        
+        function updateCartDisplay() {
+            cartItemsList.innerHTML = '';
+            let total = 0;
+            let totalItems = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    totalItems += item.quantity;
+
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span>Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                    `;
+                    cartItemsList.appendChild(div);
+                });
+            }
+            
+            cartTotalPrice.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            itemCountDisplay.textContent = totalItems;
+        }
+
+        function showCheckout() {
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong!");
+                return;
+            }
+            showView('checkout-view');
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Ambil data formulir
+            const nama = document.getElementById('nama').value;
+            const telepon = document.getElementById('telepon').value;
+            const alamat = document.getElementById('alamat').value;
+            const kota = document.getElementById('kota').value;
+            const kurir = document.getElementById('kurir').value;
+
+            let orderSummary = `Nama: ${nama}\nTelepon: ${telepon}\nAlamat: ${alamat}, ${kota}\nKurir: ${kurir}\n\n`;
+            orderSummary += "Detail Pesanan:\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderSummary += `- ${item.name} (${item.quantity}x) - Rp ${itemTotal.toLocaleString('id-ID')}\n`;
+            });
+
+            orderSummary += `\nTOTAL BAYAR: Rp ${total.toLocaleString('id-ID')}`;
+
+            alert("🔔 Pesanan Berhasil Dibuat! (Simulasi)\n\n" + orderSummary);
+            
+            // Reset keranjang (simulasi)
+            cart = [];
+            updateCartDisplay();
+            showView('home-view');
+            document.getElementById('checkout-form').reset();
+        });
+
+        // Tampilkan halaman awal saat pertama kali dimuat
+        showView('home-view');
+    </script>
+
+</body>
+</html>
